@@ -2082,7 +2082,7 @@ class SellController extends Controller
 
             // Cliente especial: máximo 2 comprobantes
             // Demás clientes: máximo 1 comprobante
-            $limiteFacturacion = (int) $transaction->contact_id === 957 ? 2 : 1;
+            $limiteFacturacion = in_array((int) $transaction->contact_id, [957, 1581], true) ? 2 : 1;
 
             // Cantidad de comprobantes existentes para ese motor
             $cantidadFacturada = $motoresFacturados[$motor] ?? 0;
